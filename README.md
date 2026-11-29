@@ -11,7 +11,7 @@ Proyecto de curso de **Ingeniería de Software I (ICCD512)**, Escuela Politécni
 | Carolay Pillajo | Líder de Proyecto y QA |
 | Christopher Pulupa | Analista de Requerimientos y Documentación |
 | Karina Cárdenas | Arquitecta y Desarrolladora Backend |
-| Leticia Montenegro | Diseñadora UI/UX y Desarrolladora Frontend |
+| Letizia Montenegro | Diseñadora UI/UX y Desarrolladora Frontend |
 
 **Docente:** Ing. Marcos Raúl Córdova Bayas
 
