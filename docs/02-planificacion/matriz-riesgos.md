@@ -1,0 +1,27 @@
+# Matriz de gestión de riesgos
+
+Proceso ISO/IEC/IEEE 12207:2008: **Gestión del Riesgo**.
+Escala: probabilidad (P) e impacto (I) de 1 (bajo) a 3 (alto). Nivel = P × I: 1–2 Bajo, 3–4 Medio, 6–9 Alto.
+Se revisa en cada reunión semanal: los riesgos Altos cada semana y los Medios cada dos semanas.
+
+| ID | Riesgo | Categoría | P | I | Nivel | Estrategia | Mitigación | Contingencia | Responsable | Disparador | Estado |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R01 | Crecimiento del alcance por pedidos de las entrevistas (recordatorios, integración con sistemas de la Politécnica) | Alcance | 3 | 2 | Alto (6) | Evitar | Mantener la lista de lo que el sistema NO hará; registrar los pedidos como mejoras futuras en el SRS; toda función nueva requiere acuerdo del equipo en el acta. | Retirar del incremento la función agregada y priorizar los cuatro pilares del MVP. | Christopher | Aparece en el tablero una tarea sin requisito del MVP asociado. | Abierto |
+| R02 | Participación desigual en el código (historial de commits desequilibrado) | Equipo | 2 | 3 | Alto (6) | Mitigar | Cada integrante tiene un módulo de código asignado; revisión semanal de commits por integrante; todo cambio entra por pull request propio. | Reasignar tareas de código en la siguiente reunión semanal. | Carolay | Un integrante sin commits durante una semana. | Abierto |
+| R03 | Retrasos por el receso de fin de año y la carga de otras materias | Cronograma | 3 | 2 | Alto (6) | Mitigar | Adelantar el SRS y el modelo de datos antes del receso; trabajo asincrónico con tareas pequeñas en el tablero; holgura en S13. | Redistribuir tareas y usar S13 como semana de recuperación. | Carolay | Tareas de la semana sin terminar en la reunión de seguimiento. | Abierto |
+| R04 | Tecnologías aún no definidas y curva de aprendizaje del equipo | Técnico | 2 | 3 | Alto (6) | Mitigar | Elegir en S12 el stack que más domine el equipo; crear el esqueleto del proyecto en S12-S13; compartir guías cortas de configuración. | Simplificar a un stack más conocido aunque tenga menos funciones. | Karina | En S13 algún integrante no puede ejecutar el proyecto en su equipo. | Abierto |
+| R05 | Fallas en las validaciones de negocio (cruces, duplicados y cupos), incluso con reservas simultáneas | Técnico | 2 | 3 | Alto (6) | Mitigar | Validar en el servidor y además con restricciones en la base de datos (claves únicas, verificaciones); usar transacciones; casos de prueba de borde. | Corregir con prioridad alta antes de cualquier mejora visual. | Karina | Un caso de prueba de validación falla. | Abierto |
+| R06 | Integrantes que no pueden explicar código generado con apoyo de IA en la defensa | Equipo | 2 | 3 | Alto (6) | Mitigar | Declarar el uso de IA en cada pull request; el revisor pide al autor explicar el código; ensayo de defensa en S16. | Reescribir con el autor el fragmento que no se entiende. | Carolay | En la revisión del pull request el autor no puede explicar su código. | Abierto |
+| R07 | Problemas en el despliegue (límites o costo del hosting gratuito) | Técnico | 2 | 2 | Medio (4) | Mitigar | Elegir la plataforma gratuita en S14 y hacer un despliegue de prueba en S15, no al final. | Usar una plataforma gratuita alternativa o presentar en un servidor local. | Karina | El despliegue de prueba de S15 falla. | Abierto |
+| R08 | Requisitos mal interpretados por la muestra pequeña de entrevistas (5 personas) | Requisitos | 2 | 2 | Medio (4) | Mitigar | Validar el SRS y los mockups con al menos un docente y un estudiante. | Ajustar el SRS y los mockups en S14. | Christopher | Un usuario no entiende o rechaza un flujo en la validación. | Abierto |
+| R09 | Interfaz poco usable en el celular (los estudiantes prefieren el celular) | Usabilidad | 2 | 2 | Medio (4) | Mitigar | Diseño pensado primero para celular; revisar cada vista en un celular antes de aprobar el pull request. | Priorizar las vistas del estudiante en el ajuste de S16. | Letizia | Una vista no se puede usar en una pantalla pequeña. | Abierto |
+| R10 | Pérdida de trabajo o conflictos al fusionar ramas | Configuración | 2 | 2 | Medio (4) | Mitigar | Ramas por tarea, pull requests pequeños, rama main protegida y git pull antes de empezar. | Recuperar desde el historial de Git y resolver el conflicto en pareja. | Carolay | Un pull request con conflictos que bloquea a otro integrante. | Abierto |
+| R11 | Ausencia temporal de un integrante | Equipo | 2 | 2 | Medio (4) | Mitigar | Documentación en el repositorio y un integrante de respaldo para cada módulo. | El respaldo asume las tareas críticas de la semana. | Carolay | Un integrante avisa que no podrá trabajar una semana o más. | Abierto |
+| R12 | Inconsistencia entre la documentación y lo construido | Calidad | 2 | 2 | Medio (4) | Mitigar | Matriz de trazabilidad requisito-vista-prueba; actualizar los documentos en el mismo pull request que el código. | Revisión completa de documentos contra el sistema en S16. | Christopher | Un pull request cambia una función sin actualizar el SRS. | Abierto |
+| R13 | Exposición de contraseñas o datos personales | Seguridad | 1 | 3 | Medio (3) | Evitar | Contraseñas con hash; archivos .env fuera del repositorio; solo datos de prueba ficticios. | Cambiar las credenciales expuestas y eliminarlas del historial. | Karina | Aparece una credencial o un dato real en un commit. | Abierto |
+
+## Historial de cambios
+
+| Fecha | Riesgo | Cambio |
+|---|---|---|
+| Semana 11 | R01–R13 | Matriz inicial (amplía los 4 riesgos del Aporte 1) |
