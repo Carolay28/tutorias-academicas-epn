@@ -1,0 +1,65 @@
+digraph ER { graph [rankdir=LR, splines=true, nodesep=0.5, ranksep=1.3, fontname="Arial", dpi=200]; node [shape=plaintext, fontname="Arial", fontsize=10]; edge [fontname="Arial", fontsize=9, arrowhead=crow, arrowtail=tee, dir=both, color="#444444"];
+usuario [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr><td bgcolor='#1F3864' align='left'><font color='white'><b>usuario</b></font></td></tr>
+<tr><td align='left'><b>PK</b> id : SERIAL</td></tr>
+<tr><td align='left'>nombres : VARCHAR(80)</td></tr>
+<tr><td align='left'>apellidos : VARCHAR(80)</td></tr>
+<tr><td align='left'>correo : VARCHAR(120) <i>UQ</i></td></tr>
+<tr><td align='left'>contrasena_hash : VARCHAR(255)</td></tr>
+<tr><td align='left'>rol : rol_usuario</td></tr>
+<tr><td align='left'>activo : BOOLEAN</td></tr>
+<tr><td align='left'>ultimo_acceso : TIMESTAMP</td></tr>
+<tr><td align='left'>fecha_creacion : TIMESTAMP</td></tr>
+</table>>];
+asignatura [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr><td bgcolor='#1F3864' align='left'><font color='white'><b>asignatura</b></font></td></tr>
+<tr><td align='left'><b>PK</b> id : SERIAL</td></tr>
+<tr><td align='left'>codigo : VARCHAR(10) <i>UQ</i></td></tr>
+<tr><td align='left'>nombre : VARCHAR(120)</td></tr>
+<tr><td align='left'>activo : BOOLEAN</td></tr>
+</table>>];
+docente_asignatura [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr><td bgcolor='#1F3864' align='left'><font color='white'><b>docente_asignatura</b></font></td></tr>
+<tr><td align='left'><b>PK, FK</b> docente_id : INTEGER</td></tr>
+<tr><td align='left'><b>PK, FK</b> asignatura_id : INTEGER</td></tr>
+</table>>];
+horario_atencion [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr><td bgcolor='#1F3864' align='left'><font color='white'><b>horario_atencion</b></font></td></tr>
+<tr><td align='left'><b>PK</b> id : SERIAL</td></tr>
+<tr><td align='left'><b>FK</b> docente_id : INTEGER</td></tr>
+<tr><td align='left'>dia_semana : SMALLINT</td></tr>
+<tr><td align='left'>hora_inicio : TIME</td></tr>
+<tr><td align='left'>hora_fin : TIME</td></tr>
+<tr><td align='left'>modalidad : modalidad_tutoria</td></tr>
+<tr><td align='left'>lugar : VARCHAR(200)</td></tr>
+<tr><td align='left'>cupo_maximo : SMALLINT</td></tr>
+<tr><td align='left'>activo : BOOLEAN</td></tr>
+<tr><td align='left'>fecha_creacion : TIMESTAMP</td></tr>
+</table>>];
+tutoria [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr><td bgcolor='#1F3864' align='left'><font color='white'><b>tutoria</b></font></td></tr>
+<tr><td align='left'><b>PK</b> id : SERIAL</td></tr>
+<tr><td align='left'><b>FK</b> horario_id : INTEGER</td></tr>
+<tr><td align='left'><b>FK</b> estudiante_id : INTEGER</td></tr>
+<tr><td align='left'><b>FK</b> asignatura_id : INTEGER (nulo)</td></tr>
+<tr><td align='left'>fecha : DATE</td></tr>
+<tr><td align='left'>tema : VARCHAR(300)</td></tr>
+<tr><td align='left'>estado : estado_tutoria</td></tr>
+<tr><td align='left'>motivo_cancelacion : VARCHAR(300)</td></tr>
+<tr><td align='left'>fecha_creacion : TIMESTAMP</td></tr>
+<tr><td align='left'>fecha_actualizacion : TIMESTAMP</td></tr>
+</table>>];
+historial_estado [label=<<table border='0' cellborder='1' cellspacing='0' cellpadding='4'><tr><td bgcolor='#1F3864' align='left'><font color='white'><b>historial_estado</b></font></td></tr>
+<tr><td align='left'><b>PK</b> id : SERIAL</td></tr>
+<tr><td align='left'><b>FK</b> tutoria_id : INTEGER</td></tr>
+<tr><td align='left'><b>FK</b> usuario_id : INTEGER</td></tr>
+<tr><td align='left'>accion : accion_historial</td></tr>
+<tr><td align='left'>estado_anterior : estado_tutoria</td></tr>
+<tr><td align='left'>estado_nuevo : estado_tutoria</td></tr>
+<tr><td align='left'>observacion : VARCHAR(300)</td></tr>
+<tr><td align='left'>fecha_cambio : TIMESTAMP</td></tr>
+</table>>];
+usuario -> horario_atencion [label="atiende (docente) 1:N"];
+usuario -> tutoria [label="solicita (estudiante) 1:N"];
+usuario -> docente_asignatura [label="1:N"];
+asignatura -> docente_asignatura [label="1:N"];
+asignatura -> tutoria [label="0..1:N", arrowtail=teeodot];
+horario_atencion -> tutoria [label="recibe 1:N"];
+tutoria -> historial_estado [label="registra 1:N"];
+usuario -> historial_estado [label="realiza 1:N"];
+}
