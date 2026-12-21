@@ -28,3 +28,25 @@ INSERT INTO horario_atencion (docente_id, dia_semana, hora_inicio, hora_fin, mod
  (3, 3, '11:00', '13:00', 'PRESENCIAL', 'Edificio de Sistemas, oficina 110', 5),          -- 2: miércoles
  (3, 4, '09:00', '11:00', 'VIRTUAL',    'https://teams.microsoft.com/l/meetup-join/ejemplo', 5); -- 3: jueves
 
+-- Tutorías en distintos estados (lunes 11 y miércoles 13 de enero de 2027)
+INSERT INTO tutoria (horario_id, estudiante_id, asignatura_id, fecha, tema) VALUES
+ (1, 4, 1, '2027-01-11', 'Dudas sobre el diagrama de casos de uso'),   -- 1
+ (1, 5, 2, '2027-01-11', 'Normalización hasta 3FN'),                    -- 2
+ (2, 6, 3, '2027-01-13', 'Árboles AVL'),                                -- 3
+ (2, 4, 3, '2027-01-13', 'Repaso para la prueba');                      -- 4
+
+INSERT INTO historial_estado (tutoria_id, usuario_id, accion, estado_anterior, estado_nuevo)
+SELECT id, estudiante_id, 'CREACION', NULL, 'PENDIENTE' FROM tutoria;
+
+UPDATE tutoria SET estado = 'APROBADA' WHERE id IN (1, 3);
+INSERT INTO historial_estado (tutoria_id, usuario_id, accion, estado_anterior, estado_nuevo) VALUES
+ (1, 2, 'APROBACION', 'PENDIENTE', 'APROBADA'),
+ (3, 3, 'APROBACION', 'PENDIENTE', 'APROBADA');
+
+UPDATE tutoria SET estado = 'FINALIZADA' WHERE id = 3;
+INSERT INTO historial_estado (tutoria_id, usuario_id, accion, estado_anterior, estado_nuevo) VALUES
+ (3, 3, 'FINALIZACION', 'APROBADA', 'FINALIZADA');
+
+UPDATE tutoria SET estado = 'CANCELADA', motivo_cancelacion = 'Se resolvió la duda en clase' WHERE id = 4;
+INSERT INTO historial_estado (tutoria_id, usuario_id, accion, estado_anterior, estado_nuevo, observacion) VALUES
+ (4, 4, 'CANCELACION', 'PENDIENTE', 'CANCELADA', 'Se resolvió la duda en clase');
