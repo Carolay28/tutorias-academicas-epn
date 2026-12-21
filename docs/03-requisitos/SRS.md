@@ -75,3 +75,16 @@ La guía del curso exige al menos dos perfiles (Administrador/Gestor y Usuario).
 - Los horarios de atención se repiten cada semana durante el periodo académico.
 - Se trabaja en la zona horaria de Ecuador (America/Guayaquil).
 
+## 3. Requisitos funcionales
+
+Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construye si el cronograma lo permite.
+
+### 3.1 Usuarios y roles
+
+| ID | Requisito | Rol | Prioridad | Fuente |
+|---|---|---|---|---|
+| RF-01 | El sistema debe permitir que un estudiante se registre con nombres, apellidos, correo institucional y contraseña. | Estudiante | Alta | Pilar 1 del MVP |
+| RF-02 | El sistema debe permitir iniciar y cerrar sesión con correo y contraseña, y llevar a cada usuario a la pantalla de inicio de su rol. | Todos | Alta | Pilar 1 |
+| RF-03 | El sistema debe restringir cada función al rol que la tiene permitida, tanto en la interfaz como en el servidor. | Todos | Alta | Pilar 1 |
+| RF-04 | El administrador debe poder crear, consultar, editar, activar y desactivar usuarios de cualquier rol. | Administrador | Alta | Pilar 1 |
+
