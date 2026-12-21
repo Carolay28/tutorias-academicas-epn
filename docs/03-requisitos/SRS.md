@@ -36,3 +36,42 @@ El sistema es una aplicación web que permite a los docentes publicar sus horari
 - ISO/IEC/IEEE 12207:2008, procesos del ciclo de vida del software.
 - IEEE 830-1998 e ISO/IEC/IEEE 29148, especificación de requisitos.
 
+## 2. Descripción general
+
+### 2.1 Perspectiva del producto
+
+Es un sistema nuevo e independiente que reemplaza la coordinación dispersa por correo, Teams y en persona descrita en el levantamiento (H1, H3). Tiene tres partes: una interfaz web adaptable al celular, un servidor con la lógica de negocio y una base de datos relacional PostgreSQL.
+
+### 2.2 Funciones principales
+
+1. Registro, inicio de sesión y control de acceso por rol.
+2. Catálogo de asignaturas y de horarios de atención por docente (CRUD).
+3. Consulta de horarios con cupos libres por fecha.
+4. Reserva, aprobación, reprogramación, cancelación y finalización de tutorías.
+5. Validaciones automáticas de cruces, duplicados y cupos.
+6. Historial de estados de cada tutoría y reporte resumen de uso.
+
+### 2.3 Usuarios y roles
+
+| Rol | Quién es | Qué puede hacer | Frecuencia de uso |
+|---|---|---|---|
+| Estudiante | Estudiante de la Facultad con correo @epn.edu.ec | Registrarse, consultar horarios, reservar, reprogramar y cancelar sus tutorías, ver su historial. | Varias veces por semana, sobre todo desde el celular (H8). |
+| Docente | Profesor que atiende tutorías | Gestionar sus horarios, aprobar o rechazar solicitudes, cancelar y finalizar tutorías, ver su reporte. | Semanal. |
+| Administrador (gestor) | Personal de la Facultad o coordinador | Gestionar usuarios, roles y asignaturas, ver todos los horarios y el reporte general. | Ocasional. |
+
+La guía del curso exige al menos dos perfiles (Administrador/Gestor y Usuario). El sistema tiene tres porque el Docente y el Estudiante usan funciones distintas.
+
+### 2.4 Restricciones
+
+- Duración de 8 semanas (S9 a S16) y equipo de 4 integrantes.
+- Aplicación web; todo el software debe ser gratuito, incluido el servicio de despliegue.
+- Base de datos PostgreSQL 16. Tecnologías propuestas para el servidor y la interfaz: Node.js con Express y React; se confirman con el documento de arquitectura en la S14.
+- Documentación alineada a ISO/IEC/IEEE 12207:2008 y versionada en el repositorio Git del grupo.
+
+### 2.5 Supuestos y dependencias
+
+- Todos los usuarios tienen correo institucional @epn.edu.ec.
+- Los docentes y administradores son creados por el administrador; los estudiantes se registran solos.
+- Los horarios de atención se repiten cada semana durante el periodo académico.
+- Se trabaja en la zona horaria de Ecuador (America/Guayaquil).
+
