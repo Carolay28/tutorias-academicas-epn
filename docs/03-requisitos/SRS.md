@@ -167,3 +167,35 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | CU-12 | Gestionar asignaturas | Administrador | RF-05 |
 | CU-13 | Generar reporte resumen de uso | Administrador, Docente | RF-20 |
 
+### 5.3 Especificación de los casos de uso principales
+
+#### CU-04 Reservar tutoría
+
+| Campo | Descripción |
+|---|---|
+| Actor | Estudiante |
+| Precondiciones | El estudiante inició sesión. Existe al menos un horario activo. |
+| Flujo principal | 1. El estudiante busca un docente por nombre o asignatura (CU-03). 2. El sistema muestra los horarios activos del docente y, para cada fecha de las próximas cuatro semanas, los cupos libres. 3. El estudiante elige un horario y una fecha con cupo. 4. El sistema muestra el formulario con el docente, día, hora, modalidad y lugar o enlace. 5. El estudiante escribe el tema, elige la asignatura (opcional) y confirma. 6. El sistema valida RN-02 a RN-05, guarda la tutoría en estado Pendiente, registra la creación en el historial y muestra un mensaje de confirmación. |
+| Flujos alternativos | 6a. No hay cupo (RN-03): el sistema avisa «Este horario ya no tiene cupos para esa fecha» y vuelve al paso 2 con los cupos actualizados. 6b. El estudiante ya tiene una solicitud activa en ese horario y fecha (RN-02) o una tutoría que se cruza (RN-05): el sistema lo avisa y no guarda. 6c. La franja ya empezó o está a más de 28 días (RN-04): el sistema no permite elegir esa fecha. |
+| Postcondiciones | La tutoría existe en estado Pendiente y ocupa un cupo. El docente la ve en sus solicitudes recibidas. |
+
+#### CU-05 Reprogramar tutoría
+
+| Campo | Descripción |
+|---|---|
+| Actor | Estudiante |
+| Precondiciones | La tutoría es del estudiante, está Pendiente o Aprobada y faltan más de 24 horas para su inicio (RN-07). |
+| Flujo principal | 1. El estudiante abre el detalle de la tutoría y elige «Reprogramar». 2. El sistema muestra los horarios del mismo docente con cupos libres. 3. El estudiante elige el nuevo horario y fecha y confirma. 4. El sistema valida RN-02 a RN-05, actualiza la tutoría, la deja en estado Pendiente y registra la reprogramación en el historial con la fecha anterior y la nueva. |
+| Flujos alternativos | 1a. Faltan menos de 24 horas: el sistema no muestra la opción y explica la regla. 4a. El nuevo horario no tiene cupo o hay cruce: el sistema avisa y mantiene la tutoría como estaba. |
+| Postcondiciones | La tutoría queda en la nueva fecha, en estado Pendiente, y el docente debe aprobarla de nuevo. |
+
+#### CU-06 Cancelar tutoría
+
+| Campo | Descripción |
+|---|---|
+| Actores | Estudiante o Docente |
+| Precondiciones | La tutoría está Pendiente o Aprobada. Si cancela el estudiante, faltan más de 24 horas (RN-07). |
+| Flujo principal | 1. El usuario abre el detalle de la tutoría y elige «Cancelar». 2. El sistema pide el motivo. 3. El usuario escribe el motivo y confirma. 4. El sistema cambia el estado a Cancelada, guarda el motivo, libera el cupo y registra el cambio en el historial. |
+| Flujos alternativos | 3a. El motivo está vacío: el sistema no permite confirmar (RN-08). |
+| Postcondiciones | La tutoría queda Cancelada y el cupo queda libre para otro estudiante. |
+
