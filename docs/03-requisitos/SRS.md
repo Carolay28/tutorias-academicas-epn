@@ -265,6 +265,14 @@ Formato: Dado (situación inicial), Cuando (acción), Entonces (resultado espera
 | CA-06 | RF-08 | un horario con cupo 4 y 3 reservas activas el 11/01/2027 | un estudiante consulta los horarios del docente | ve «1 cupo libre» para esa fecha. |
 | CA-07 | RF-09 | un horario con cupo libre | un estudiante reserva con un tema | la tutoría queda Pendiente y aparece en las solicitudes del docente. |
 | CA-08 | RF-15 | un estudiante con una tutoría Pendiente el lunes 11/01/2027 de 11:00 a 13:00 | reserva otra el mismo día en un horario de 11:30 a 12:30 | el sistema no la guarda y explica que se cruza. |
+| CA-09 | RF-16 | un horario con el cupo lleno en una fecha | un estudiante intenta reservar en esa fecha | el sistema no la guarda y avisa que no hay cupos. |
+| CA-10 | RF-10 | una tutoría Pendiente | el docente la rechaza sin escribir motivo | el sistema no permite confirmar hasta que escriba un motivo. |
+| CA-11 | RF-11 | una tutoría Aprobada a más de 24 horas | el estudiante la reprograma a otra fecha con cupo | la tutoría queda Pendiente en la nueva fecha y el historial muestra la reprogramación. |
+| CA-12 | RF-12 | una tutoría Aprobada que empieza en 10 horas | el estudiante intenta cancelarla | el sistema no lo permite y explica la regla de 24 horas. |
+| CA-13 | RF-13 | una tutoría Aprobada de una fecha futura | el docente intenta marcarla como Finalizada | el sistema no lo permite. |
+| CA-14 | RF-18 | una tutoría que fue creada, aprobada y finalizada | el estudiante abre su historial | ve tres registros con fecha, hora, usuario y estados. |
+| CA-15 | RF-20 | tutorías de enero de 2027 en distintos estados | el administrador genera el reporte de enero | ve por docente los totales por estado y la suma coincide con el total de solicitudes. |
+
 ## 8. Matriz de trazabilidad inicial
 
 | Requisito | Pilar del MVP | Hallazgo del levantamiento | Caso de uso | Criterio de aceptación | Prueba de base de datos |
