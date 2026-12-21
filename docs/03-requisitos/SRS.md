@@ -230,3 +230,20 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | Flujos alternativos | 3a. No hay tutorías en el rango: el sistema lo indica con un mensaje. |
 | Postcondiciones | Ninguna; el reporte no modifica datos. |
 
+## 6. Requisitos no funcionales
+
+| ID | Tipo | Requisito | Cómo se verifica |
+|---|---|---|---|
+| RNF-01 | Usabilidad | La interfaz debe ser adaptable y pensada primero para celular; debe funcionar desde 360 px de ancho sin desplazamiento horizontal (H8). | Revisión en el modo de dispositivo del navegador y en un celular real. |
+| RNF-02 | Usabilidad | Un estudiante debe poder reservar una tutoría en no más de 4 pasos desde su pantalla de inicio (H10). | Prueba de usabilidad con un estudiante en la S14 y S16. |
+| RNF-03 | Usabilidad | Todos los textos, mensajes de error y fechas deben estar en español; fechas en formato dd/mm/aaaa y horas en formato de 24 horas. | Revisión de las vistas. |
+| RNF-04 | Seguridad | Las contraseñas se guardan con bcrypt; nunca en texto plano. | Revisión de la tabla usuario y del código. |
+| RNF-05 | Seguridad | La sesión usa un token firmado (JWT) que caduca a las 8 horas. El servidor verifica el rol en cada petición, no solo la interfaz. | Prueba de acceso a una ruta de otro rol. |
+| RNF-06 | Seguridad | Todas las consultas a la base de datos son parametrizadas y el servidor valida cada dato de entrada. | Revisión de código; prueba con entradas maliciosas. |
+| RNF-07 | Privacidad | Un estudiante solo ve sus propias tutorías y un docente solo las de sus horarios. Los datos de prueba son ficticios. | Prueba con dos cuentas del mismo rol. |
+| RNF-08 | Integridad | Las reglas RN-01 a RN-06 y RN-08 también se validan en la base de datos, de modo que se cumplen aunque falle el servidor o haya reservas simultáneas. | Script `database/03_pruebas_validaciones.sql`. |
+| RNF-09 | Rendimiento | Las consultas habituales (horarios, mis tutorías, reporte) deben responder en menos de 2 segundos con el volumen de un semestre (unos 50 docentes y 2000 tutorías). | Medición con datos de prueba en la S16. |
+| RNF-10 | Disponibilidad | El sistema debe estar desplegado en un servicio gratuito y accesible por una URL pública durante la evaluación de la S16. | Acceso desde la red de la Facultad y desde datos móviles. |
+| RNF-11 | Compatibilidad | Debe funcionar en las versiones actuales de Chrome, Firefox, Edge y Safari para celular. | Prueba en cada navegador. |
+| RNF-12 | Mantenibilidad | El código y los documentos se versionan en Git con ramas y pull requests; el README explica cómo instalar y ejecutar; los scripts SQL están en `database/`. | Revisión del repositorio. |
+
