@@ -107,3 +107,12 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | RF-12 | El estudiante y el docente deben poder cancelar una tutoría Pendiente o Aprobada escribiendo un motivo. | Estudiante, Docente | Alta | Enunciado; H3, H7 |
 | RF-13 | El docente debe poder marcar como Finalizada una tutoría Aprobada cuya fecha ya llegó. | Docente | Alta | Pilar 4; H6 |
 
+### 3.4 Validaciones de negocio
+
+| ID | Requisito | Prioridad | Fuente |
+|---|---|---|---|
+| RF-14 | El sistema debe impedir que un docente tenga dos horarios activos que se crucen el mismo día (RN-01). | Alta | Pilar 3 |
+| RF-15 | El sistema debe impedir que un estudiante tenga dos tutorías activas en el mismo horario y fecha, o en horarios de distintos docentes que se crucen (RN-02, RN-05). | Alta | Pilar 3 |
+| RF-16 | El sistema debe impedir reservar o reprogramar a un horario y fecha sin cupo libre (RN-03). | Alta | Pilar 3; H4 |
+| RF-17 | Cuando una operación se rechaza por una regla, el sistema debe mostrar un mensaje en español que diga qué regla no se cumple y qué puede hacer el usuario. | Alta | H10 |
+
