@@ -116,3 +116,11 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | RF-16 | El sistema debe impedir reservar o reprogramar a un horario y fecha sin cupo libre (RN-03). | Alta | Pilar 3; H4 |
 | RF-17 | Cuando una operación se rechaza por una regla, el sistema debe mostrar un mensaje en español que diga qué regla no se cumple y qué puede hacer el usuario. | Alta | H10 |
 
+### 3.5 Historial y reportes
+
+| ID | Requisito | Rol | Prioridad | Fuente |
+|---|---|---|---|---|
+| RF-18 | El sistema debe registrar cada cambio de una tutoría (creación, aprobación, rechazo, reprogramación, cancelación y finalización) con fecha y hora, usuario que lo hizo, estado anterior, estado nuevo y observación. | Sistema | Alta | Pilar 4; H6 |
+| RF-19 | El estudiante y el docente deben poder listar sus tutorías, filtrarlas por estado y fecha, y ver el historial de cada una. Al iniciar sesión, el sistema debe resaltar las tutorías que cambiaron de estado desde su último acceso. | Estudiante, Docente | Alta (lista) / Media (aviso) | Pilar 4; H9 |
+| RF-20 | El sistema debe generar un reporte resumen por rango de fechas con, por docente: total de solicitudes, cantidad por estado, estudiantes distintos atendidos y porcentaje de cancelación. El administrador ve todos los docentes y el docente solo los suyos. El reporte se puede imprimir o guardar como PDF desde el navegador. | Administrador, Docente | Alta | Pilar 4; H6 |
+
