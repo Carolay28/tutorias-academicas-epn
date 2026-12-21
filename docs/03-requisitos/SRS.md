@@ -88,3 +88,12 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | RF-03 | El sistema debe restringir cada función al rol que la tiene permitida, tanto en la interfaz como en el servidor. | Todos | Alta | Pilar 1 |
 | RF-04 | El administrador debe poder crear, consultar, editar, activar y desactivar usuarios de cualquier rol. | Administrador | Alta | Pilar 1 |
 
+### 3.2 Catálogos y disponibilidad
+
+| ID | Requisito | Rol | Prioridad | Fuente |
+|---|---|---|---|---|
+| RF-05 | El administrador debe poder crear, consultar, editar y desactivar asignaturas, y asignar a cada docente las asignaturas que dicta. | Administrador | Media | Decisión S12 |
+| RF-06 | El docente debe poder crear, consultar, editar y desactivar sus horarios de atención indicando día, hora de inicio, hora de fin, modalidad (presencial o virtual), lugar o enlace y cupo máximo. El administrador puede hacerlo con cualquier docente. | Docente, Administrador | Alta | Pilar 2; H4 |
+| RF-07 | Al desactivar un horario con tutorías activas en fechas futuras, el sistema debe pedir confirmación y cancelarlas con el motivo «Horario desactivado por el docente». | Docente | Media | H7 |
+| RF-08 | El estudiante debe poder buscar docentes por nombre o por asignatura y ver sus horarios activos con los cupos libres de cada fecha de las próximas cuatro semanas. | Estudiante | Alta | Pilar 2; H1, H2 |
+
