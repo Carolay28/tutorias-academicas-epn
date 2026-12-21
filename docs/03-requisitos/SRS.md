@@ -251,6 +251,20 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | RNF-11 | Compatibilidad | Debe funcionar en las versiones actuales de Chrome, Firefox, Edge y Safari para celular. | Prueba en cada navegador. |
 | RNF-12 | Mantenibilidad | El código y los documentos se versionan en Git con ramas y pull requests; el README explica cómo instalar y ejecutar; los scripts SQL están en `database/`. | Revisión del repositorio. |
 
+## 7. Criterios de aceptación de los requisitos del MVP
+
+Formato: Dado (situación inicial), Cuando (acción), Entonces (resultado esperado). Estos criterios son la base de la matriz de casos de prueba de la S16.
+
+| ID | Requisito | Dado | Cuando | Entonces |
+|---|---|---|---|---|
+| CA-01 | RF-01 | un visitante sin cuenta | se registra con un correo @gmail.com | el sistema rechaza el registro y pide un correo @epn.edu.ec. |
+| CA-02 | RF-02 | un docente con cuenta activa | inicia sesión con su correo y contraseña | entra a la pantalla de inicio del docente. |
+| CA-03 | RF-03 | un estudiante con sesión iniciada | intenta abrir la ruta de gestión de usuarios | el servidor responde «Acceso no autorizado» y no muestra datos. |
+| CA-04 | RF-04 | un administrador | desactiva a un docente | ese docente ya no puede iniciar sesión y sus datos se conservan. |
+| CA-05 | RF-06, RF-14 | un docente con horario los lunes de 11:00 a 13:00 | crea otro horario los lunes de 12:00 a 14:00 | el sistema no lo guarda y explica que se cruza con el horario existente. |
+| CA-06 | RF-08 | un horario con cupo 4 y 3 reservas activas el 11/01/2027 | un estudiante consulta los horarios del docente | ve «1 cupo libre» para esa fecha. |
+| CA-07 | RF-09 | un horario con cupo libre | un estudiante reserva con un tema | la tutoría queda Pendiente y aparece en las solicitudes del docente. |
+| CA-08 | RF-15 | un estudiante con una tutoría Pendiente el lunes 11/01/2027 de 11:00 a 13:00 | reserva otra el mismo día en un horario de 11:30 a 12:30 | el sistema no la guarda y explica que se cruza. |
 ## 8. Matriz de trazabilidad inicial
 
 | Requisito | Pilar del MVP | Hallazgo del levantamiento | Caso de uso | Criterio de aceptación | Prueba de base de datos |
