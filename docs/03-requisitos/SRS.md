@@ -247,3 +247,23 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | RNF-11 | Compatibilidad | Debe funcionar en las versiones actuales de Chrome, Firefox, Edge y Safari para celular. | Prueba en cada navegador. |
 | RNF-12 | Mantenibilidad | El código y los documentos se versionan en Git con ramas y pull requests; el README explica cómo instalar y ejecutar; los scripts SQL están en `database/`. | Revisión del repositorio. |
 
+## 8. Matriz de trazabilidad inicial
+
+| Requisito | Pilar del MVP | Hallazgo del levantamiento | Caso de uso | Criterio de aceptación | Prueba de base de datos |
+|---|---|---|---|---|---|
+| RF-01 a RF-04 | 1. Usuarios y roles | — | CU-01, CU-02, CU-11 | CA-01 a CA-04 | PB-10, PB-11 |
+| RF-05 | 2. Catálogos | — | CU-12 | — | — |
+| RF-06, RF-07 | 2. Catálogos | H4, H7 | CU-08 | CA-05 | PB-02, PB-03 |
+| RF-08 | 2. Disponibilidad | H1, H2 | CU-03 | CA-06 | — |
+| RF-09 | 3. Lógica de negocio | H3 | CU-04 | CA-07 | PB-05 |
+| RF-10, RF-13 | 4. Historial | H6 | CU-09, CU-10 | CA-10, CA-13 | PB-08, PB-09 |
+| RF-11, RF-12 | 3. Lógica de negocio | H3, H5, H7 | CU-05, CU-06 | CA-11, CA-12 | PB-12, PB-13 |
+| RF-14 | 3. Validaciones | H7 | CU-08 | CA-05 | PB-01 |
+| RF-15 | 3. Validaciones | H7 | CU-04, CU-05 | CA-08 | PB-04, PB-07 |
+| RF-16 | 3. Validaciones | H4 | CU-04, CU-05 | CA-09 | PB-06 |
+| RF-18, RF-19 | 4. Historial | H6, H9 | CU-07 | CA-14 | — |
+| RF-20 | 4. Reportes | H6 | CU-13 | CA-15 | Vista `v_reporte_resumen` |
+| RNF-01, RNF-02 | — | H8, H10 | Todos | — | — |
+
+La matriz completa (requisito, vista y caso de prueba) se termina en la S13, cuando existan los wireframes.
+
