@@ -1,0 +1,13 @@
+digraph E { graph [rankdir=LR, fontname="Arial", dpi=200, nodesep=0.6]; node [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", fillcolor="#DCE6F2", color="#1F3864"]; edge [fontname="Arial", fontsize=9, color="#444444"];
+ ini [shape=circle, width=0.2, label="", style=filled, fillcolor=black];
+ fin [shape=doublecircle, width=0.15, label="", style=filled, fillcolor=black];
+ P [label="PENDIENTE"]; A [label="APROBADA"]; F [label="FINALIZADA"]; C [label="CANCELADA"];
+ ini -> P [label="Estudiante reserva"];
+ P -> A [label="Docente aprueba"];
+ P -> C [label="Docente rechaza o estudiante\ncancela (≥ 24 h), con motivo"];
+ P -> P [label="Estudiante reprograma\n(≥ 24 h antes)"];
+ A -> P [label="Estudiante reprograma\n(≥ 24 h antes)"];
+ A -> C [label="Estudiante (≥ 24 h antes) o\ndocente cancela, con motivo"];
+ A -> F [label="Docente marca realizada"];
+ F -> fin; C -> fin;
+}
