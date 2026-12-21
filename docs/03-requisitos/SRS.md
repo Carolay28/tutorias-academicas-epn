@@ -124,3 +124,22 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | RF-19 | El estudiante y el docente deben poder listar sus tutorías, filtrarlas por estado y fecha, y ver el historial de cada una. Al iniciar sesión, el sistema debe resaltar las tutorías que cambiaron de estado desde su último acceso. | Estudiante, Docente | Alta (lista) / Media (aviso) | Pilar 4; H9 |
 | RF-20 | El sistema debe generar un reporte resumen por rango de fechas con, por docente: total de solicitudes, cantidad por estado, estudiantes distintos atendidos y porcentaje de cancelación. El administrador ve todos los docentes y el docente solo los suyos. El reporte se puede imprimir o guardar como PDF desde el navegador. | Administrador, Docente | Alta | Pilar 4; H6 |
 
+## 4. Reglas de negocio
+
+| ID | Regla | Dónde se valida |
+|---|---|---|
+| RN-01 | Un docente no puede tener dos horarios de atención activos que se crucen en el mismo día de la semana. | Base de datos (restricción de exclusión) y servidor |
+| RN-02 | Un estudiante no puede tener dos tutorías activas para el mismo horario y la misma fecha. | Base de datos (índice único parcial) y servidor |
+| RN-03 | Las tutorías activas de un horario en una fecha no pueden superar su cupo máximo. Las Pendientes también ocupan cupo, para no aceptar más solicitudes de las que el docente puede atender. | Base de datos (disparador) y servidor |
+| RN-04 | La fecha de una tutoría debe coincidir con el día de la semana del horario, no puede ser una franja que ya empezó y no puede estar a más de 28 días. | Base de datos (día) y servidor (fechas) |
+| RN-05 | Un estudiante no puede tener dos tutorías activas que se crucen en hora el mismo día, aunque sean con docentes distintos. | Base de datos (disparador) y servidor |
+| RN-06 | Solo se permiten estas transiciones: Pendiente → Aprobada o Cancelada; Aprobada → Pendiente (al reprogramar), Finalizada o Cancelada. Finalizada y Cancelada son estados finales. | Base de datos (disparador) y servidor |
+| RN-07 | El estudiante solo puede reprogramar o cancelar hasta 24 horas antes del inicio de la tutoría. El valor se configura en el servidor. El docente puede cancelar en cualquier momento. | Servidor |
+| RN-08 | Cancelar o rechazar una tutoría exige escribir un motivo. | Base de datos (restricción CHECK) y servidor |
+| RN-09 | El correo de cada usuario es único, pertenece al dominio @epn.edu.ec y se guarda en minúsculas. | Base de datos y servidor |
+| RN-10 | Los usuarios, asignaturas y horarios no se eliminan físicamente si tienen tutorías; se desactivan. Un usuario desactivado no puede iniciar sesión. | Servidor |
+| RN-11 | Si un horario tiene tutorías activas en fechas futuras, no se pueden cambiar su día ni sus horas, y su cupo no puede bajar de la mayor cantidad de reservas activas en una de esas fechas. Para cambiar la franja, se desactiva el horario y se crea otro. | Servidor |
+| RN-12 | Solo el docente dueño del horario, o el administrador, puede aprobar, rechazar o finalizar sus tutorías. | Servidor |
+| RN-13 | Una tutoría solo se puede marcar como Finalizada desde el día de su fecha. | Servidor |
+| RN-14 | La contraseña debe tener al menos 8 caracteres, con al menos una letra y un número. | Servidor e interfaz |
+
