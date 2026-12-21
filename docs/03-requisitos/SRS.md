@@ -199,3 +199,34 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | Flujos alternativos | 3a. El motivo está vacío: el sistema no permite confirmar (RN-08). |
 | Postcondiciones | La tutoría queda Cancelada y el cupo queda libre para otro estudiante. |
 
+#### CU-08 Gestionar horarios de atención
+
+| Campo | Descripción |
+|---|---|
+| Actor | Docente (o Administrador para cualquier docente) |
+| Precondiciones | El usuario inició sesión con rol Docente o Administrador. |
+| Flujo principal (crear) | 1. El docente abre «Mis horarios» y elige «Nuevo horario». 2. Ingresa día, hora de inicio, hora de fin, modalidad, lugar o enlace y cupo máximo (1 a 10). 3. El sistema valida que la hora de fin sea mayor que la de inicio y que no se cruce con otro horario activo del docente (RN-01). 4. El sistema guarda el horario y lo muestra en la lista. |
+| Flujos de edición y baja | Editar: el docente cambia los datos; si hay tutorías activas futuras, se aplica RN-11. Desactivar: el sistema pide confirmación y, si hay tutorías activas futuras, las cancela con motivo (RF-07). |
+| Flujos alternativos | 3a. El horario se cruza con otro: el sistema muestra «Este horario se cruza con el del [día] de [hora] a [hora]» y no guarda. |
+| Postcondiciones | El horario está disponible (o deja de estarlo) para reservas. |
+
+#### CU-09 Aprobar o rechazar solicitud
+
+| Campo | Descripción |
+|---|---|
+| Actor | Docente |
+| Precondiciones | Existe una tutoría Pendiente en un horario del docente. |
+| Flujo principal | 1. El docente abre «Solicitudes recibidas», ordenadas por fecha. 2. Abre una solicitud y ve el estudiante, la fecha, la hora y el tema. 3. Elige «Aprobar». 4. El sistema cambia el estado a Aprobada y lo registra en el historial. |
+| Flujos alternativos | 3a. Elige «Rechazar»: el sistema pide el motivo, cambia el estado a Cancelada y lo registra como rechazo. |
+| Postcondiciones | El estudiante ve el nuevo estado resaltado la próxima vez que inicia sesión (RF-19). |
+
+#### CU-13 Generar reporte resumen de uso
+
+| Campo | Descripción |
+|---|---|
+| Actores | Administrador o Docente |
+| Precondiciones | El usuario inició sesión. |
+| Flujo principal | 1. El usuario abre «Reporte». 2. Elige el rango de fechas (por defecto, el mes actual). 3. El sistema muestra una tabla por docente con el total de solicitudes, la cantidad por estado, los estudiantes atendidos y el porcentaje de cancelación, más una fila de totales. 4. El usuario puede imprimir o guardar el reporte como PDF. |
+| Flujos alternativos | 3a. No hay tutorías en el rango: el sistema lo indica con un mensaje. |
+| Postcondiciones | Ninguna; el reporte no modifica datos. |
+
