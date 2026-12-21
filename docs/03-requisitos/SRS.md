@@ -97,3 +97,13 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | RF-07 | Al desactivar un horario con tutorías activas en fechas futuras, el sistema debe pedir confirmación y cancelarlas con el motivo «Horario desactivado por el docente». | Docente | Media | H7 |
 | RF-08 | El estudiante debe poder buscar docentes por nombre o por asignatura y ver sus horarios activos con los cupos libres de cada fecha de las próximas cuatro semanas. | Estudiante | Alta | Pilar 2; H1, H2 |
 
+### 3.3 Gestión de tutorías
+
+| ID | Requisito | Rol | Prioridad | Fuente |
+|---|---|---|---|---|
+| RF-09 | El estudiante debe poder reservar una tutoría eligiendo horario y fecha, e indicando el tema y, si quiere, la asignatura. La tutoría se crea en estado Pendiente. | Estudiante | Alta | Pilar 3; H3 |
+| RF-10 | El docente debe poder aprobar o rechazar cada solicitud Pendiente de sus horarios. Al rechazar, debe escribir un motivo y la tutoría pasa a Cancelada. | Docente | Alta | Pilar 4; decisión S12 |
+| RF-11 | El estudiante debe poder reprogramar una tutoría Pendiente o Aprobada a otra fecha u otro horario del mismo docente. La tutoría vuelve a Pendiente. | Estudiante | Alta | Enunciado del Grupo 1; H3, H5 |
+| RF-12 | El estudiante y el docente deben poder cancelar una tutoría Pendiente o Aprobada escribiendo un motivo. | Estudiante, Docente | Alta | Enunciado; H3, H7 |
+| RF-13 | El docente debe poder marcar como Finalizada una tutoría Aprobada cuya fecha ya llegó. | Docente | Alta | Pilar 4; H6 |
+
