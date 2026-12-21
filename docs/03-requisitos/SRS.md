@@ -143,3 +143,27 @@ Prioridad: **Alta** = obligatorio para el MVP de la S15; **Media** = se construy
 | RN-13 | Una tutoría solo se puede marcar como Finalizada desde el día de su fecha. | Servidor |
 | RN-14 | La contraseña debe tener al menos 8 caracteres, con al menos una letra y un número. | Servidor e interfaz |
 
+## 5. Casos de uso
+
+### 5.1 Diagrama de casos de uso
+
+![Diagrama de casos de uso](diagramas/casos-de-uso.png)
+
+### 5.2 Lista de casos de uso
+
+| ID | Caso de uso | Actor principal | Requisitos |
+|---|---|---|---|
+| CU-01 | Iniciar y cerrar sesión | Todos | RF-02, RF-03 |
+| CU-02 | Registrarse como estudiante | Estudiante | RF-01 |
+| CU-03 | Consultar horarios y disponibilidad | Estudiante | RF-08 |
+| CU-04 | Reservar tutoría | Estudiante | RF-09, RF-15, RF-16, RF-17 |
+| CU-05 | Reprogramar tutoría | Estudiante | RF-11, RF-15, RF-16 |
+| CU-06 | Cancelar tutoría | Estudiante, Docente | RF-12 |
+| CU-07 | Consultar mis tutorías e historial | Estudiante, Docente | RF-18, RF-19 |
+| CU-08 | Gestionar horarios de atención | Docente, Administrador | RF-06, RF-07, RF-14 |
+| CU-09 | Aprobar o rechazar solicitud | Docente | RF-10 |
+| CU-10 | Marcar tutoría como finalizada | Docente | RF-13 |
+| CU-11 | Gestionar usuarios y roles | Administrador | RF-04 |
+| CU-12 | Gestionar asignaturas | Administrador | RF-05 |
+| CU-13 | Generar reporte resumen de uso | Administrador, Docente | RF-20 |
+
