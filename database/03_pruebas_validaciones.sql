@@ -52,4 +52,29 @@ SELECT pg_temp.esperar_error('PB-07 Estudiante con dos tutorías que se cruzan',
   $q$INSERT INTO tutoria (horario_id, estudiante_id, fecha, tema)
      VALUES ((SELECT max(id) FROM horario_atencion), 4, '2027-01-11', 'Duda')$q$);
 
+SELECT pg_temp.esperar_error('PB-08 Transición inválida FINALIZADA -> PENDIENTE',
+  $q$UPDATE tutoria SET estado = 'PENDIENTE' WHERE id = 3$q$);
+
+SELECT pg_temp.esperar_error('PB-09 Cancelación sin motivo',
+  $q$UPDATE tutoria SET estado = 'CANCELADA' WHERE id = 2$q$);
+
+SELECT pg_temp.esperar_error('PB-10 Correo que no es institucional',
+  $q$INSERT INTO usuario (nombres, apellidos, correo, contrasena_hash, rol)
+     VALUES ('X', 'Y', 'x@gmail.com', 'x', 'ESTUDIANTE')$q$);
+
+SELECT pg_temp.esperar_error('PB-11 Correo repetido',
+  $q$INSERT INTO usuario (nombres, apellidos, correo, contrasena_hash, rol)
+     VALUES ('X', 'Y', 'elena.est@epn.edu.ec', 'x', 'ESTUDIANTE')$q$);
+
+-- Casos válidos que deben funcionar
+UPDATE tutoria SET estado = 'CANCELADA', motivo_cancelacion = 'Prueba' WHERE estudiante_id = 7 AND fecha = '2027-01-11';
+INSERT INTO tutoria (horario_id, estudiante_id, fecha, tema)
+VALUES (1, (SELECT id FROM usuario WHERE correo = 'extra.est@epn.edu.ec'), '2027-01-11', 'Entra al liberarse un cupo');
+SELECT 'OK     PB-12 Al cancelar una tutoría se libera el cupo' AS resultado;
+
+UPDATE tutoria SET fecha = '2027-01-18', estado = 'PENDIENTE' WHERE id = 1;
+SELECT 'OK     PB-13 Reprogramar una tutoría aprobada a otra fecha vuelve a PENDIENTE' AS resultado;
+
+SELECT * FROM v_reporte_resumen ORDER BY docente, mes;
+
 ROLLBACK;
