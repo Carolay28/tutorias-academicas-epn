@@ -1,0 +1,15 @@
+digraph N { graph [rankdir=TB, fontname="Arial", dpi=200, nodesep=0.3, ranksep=0.5]; node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#1F3864"]; edge [color="#555555", arrowsize=0.6];
+ L [label="Inicio de sesión", fillcolor="#1F3864", fontcolor=white];
+ R [label="Registro de estudiante"];
+ L -> R;
+ subgraph cluster_e { label="Estudiante"; fontname="Arial Bold"; color="#2E74B5"; style=rounded;
+  E0 [label="Inicio estudiante", fillcolor="#DCE6F2"]; E1 [label="Buscar docente /\nasignatura"]; E2 [label="Horarios del docente\n(cupos por fecha)"]; E3 [label="Formulario de reserva"]; E4 [label="Mis tutorías"]; E5 [label="Detalle e historial\nde la tutoría"]; E6 [label="Reprogramar"]; E7 [label="Cancelar (motivo)"];
+  E0 -> E1 -> E2 -> E3; E0 -> E4 -> E5; E5 -> E6; E5 -> E7; }
+ subgraph cluster_d { label="Docente"; fontname="Arial Bold"; color="#2E74B5"; style=rounded;
+  D0 [label="Inicio docente", fillcolor="#DCE6F2"]; D1 [label="Mis horarios\n(lista)"]; D2 [label="Crear / editar horario"]; D3 [label="Solicitudes recibidas"]; D4 [label="Detalle de solicitud\n(aprobar, rechazar,\nfinalizar, cancelar)"]; D5 [label="Reporte resumen\n(mis tutorías)"];
+  D0 -> D1 -> D2; D0 -> D3 -> D4; D0 -> D5; }
+ subgraph cluster_a { label="Administrador"; fontname="Arial Bold"; color="#2E74B5"; style=rounded;
+  A0 [label="Inicio administrador", fillcolor="#DCE6F2"]; A1 [label="Usuarios\n(lista, crear, editar,\nactivar/desactivar)"]; A2 [label="Asignaturas\n(CRUD y docentes)"]; A3 [label="Horarios de todos\nlos docentes"]; A4 [label="Reporte resumen\ngeneral"];
+  A0 -> A1; A0 -> A2; A0 -> A3; A0 -> A4; }
+ L -> E0 [label=" según rol", fontsize=8, fontname="Arial"]; L -> D0; L -> A0;
+}
